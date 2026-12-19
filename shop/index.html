@@ -36,11 +36,13 @@
 
   <main id="top">
     <section class="hero" id="featured">
-      <video class="hero-video" autoplay muted loop playsinline>
-        <source src="assets/apparel_video_1769585573064.mp4" type="video/mp4">
+      <img class="hero-poster" src="assets/hoodie-poster.jpg" alt="" fetchpriority="high">
+      <video class="hero-video" muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="assets/hoodie-loop.mp4" type="video/mp4">
       </video>
 
       <div class="hero-overlay"></div>
+      <button type="button" class="video-toggle" hidden>Play video</button>
 
       <div class="hero-copy">
         <p class="eyebrow">MIINGO HOODIE</p>
@@ -74,6 +76,34 @@
     <small>© 2026 FLAMIINGO. ALL RIGHTS RESERVED.</small>
   </footer>
 
+  <script>
+    const hero = document.querySelector(".hero");
+    const video = hero.querySelector("video");
+    const toggle = hero.querySelector(".video-toggle");
+
+    function updatePlayback(playing) {
+      hero.classList.toggle("is-playing", playing);
+      toggle.textContent = playing ? "Pause video" : "Play video";
+    }
+
+    function playVideo() {
+      video.muted = true;
+      video.play().catch(() => updatePlayback(false));
+    }
+
+    video.addEventListener("playing", () => updatePlayback(true));
+    video.addEventListener("pause", () => updatePlayback(false));
+    video.addEventListener("error", () => {
+      updatePlayback(false);
+      toggle.hidden = true;
+    });
+    toggle.addEventListener("click", () => {
+      if (video.paused) playVideo();
+      else video.pause();
+    });
+    toggle.hidden = false;
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) playVideo();
+  </script>
   <script>
     document.querySelector("#searchButton").addEventListener("click", () => {
       document.querySelector("#shop").scrollIntoView({ behavior: "smooth" });
