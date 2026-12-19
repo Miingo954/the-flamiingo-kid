@@ -42,7 +42,6 @@
       </video>
 
       <div class="hero-overlay"></div>
-      <button type="button" class="video-toggle" hidden>Play video</button>
 
       <div class="hero-copy">
         <p class="eyebrow">MIINGO HOODIE</p>
@@ -79,30 +78,13 @@
   <script>
     const hero = document.querySelector(".hero");
     const video = hero.querySelector("video");
-    const toggle = hero.querySelector(".video-toggle");
-
-    function updatePlayback(playing) {
-      hero.classList.toggle("is-playing", playing);
-      toggle.textContent = playing ? "Pause video" : "Play video";
+    video.addEventListener("playing", () => hero.classList.add("is-playing"));
+    video.addEventListener("pause", () => hero.classList.remove("is-playing"));
+    video.addEventListener("error", () => hero.classList.remove("is-playing"));
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      video.autoplay = true;
+      video.play().catch(() => hero.classList.remove("is-playing"));
     }
-
-    function playVideo() {
-      video.muted = true;
-      video.play().catch(() => updatePlayback(false));
-    }
-
-    video.addEventListener("playing", () => updatePlayback(true));
-    video.addEventListener("pause", () => updatePlayback(false));
-    video.addEventListener("error", () => {
-      updatePlayback(false);
-      toggle.hidden = true;
-    });
-    toggle.addEventListener("click", () => {
-      if (video.paused) playVideo();
-      else video.pause();
-    });
-    toggle.hidden = false;
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) playVideo();
   </script>
   <script>
     document.querySelector("#searchButton").addEventListener("click", () => {

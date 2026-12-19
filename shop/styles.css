@@ -130,21 +130,6 @@ body {
   opacity: 1;
 }
 
-.video-toggle {
-  position: absolute;
-  z-index: 2;
-  right: 4%;
-  bottom: 4%;
-  min-height: 44px;
-  padding: 0 12px;
-  color: white;
-  background: rgba(0, 0, 0, 0.6);
-  border: 0;
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-}
-
 .hero-overlay {
   position: absolute;
   inset: 0;
